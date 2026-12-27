@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnyLayers Studio – character animation in your browser</title>
+<meta name="description" content="Make character animation in your browser with nothing to install. Draw, or open Adobe Animate FLA files, Auto Rig, add walks and export video.">
+<meta property="og:title" content="AnyLayers Studio">
+<meta property="og:description" content="Make character animation in your browser with nothing to install. Draw, or open Adobe Animate FLA files, Auto Rig, add walks and export video.">
+<meta property="og:image" content="assets/studio-devices.png">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+.pwrap{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.ptrack{display:flex;width:max-content;animation:alslide var(--dur,40s) linear infinite}
+.ptrack>*{margin-right:16px;flex:none}
+.pwrap:hover .ptrack,.pwrap:focus-within .ptrack{animation-play-state:paused}
+@keyframes alslide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.ptrack{animation:none}.pwrap{overflow-x:auto}}
+.pvt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+body{margin:0;background:#FFFFFF}
+a{color:#C40500;text-decoration:none}a:hover{color:#8F0400}
+header a,footer a{color:#EDEDED}header a:hover,footer a:hover{color:#FFFFFF}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif}
+@media (max-width: 640px){
+header nav{padding:10px 16px!important;gap:10px 14px!important}
+header nav>*{order:4}
+header nav>a:first-child{order:1}
+header nav>a:first-child img{height:28px!important}
+header nav>a:last-child,header nav>span:last-child{order:2;margin-left:auto}
+header nav>span[style*="flex: 1 1 auto"]{order:3;flex:1 1 100%!important;height:0}
+header nav>div:not([role]){order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;overflow-x:auto;gap:18px!important;font-size:14px!important;white-space:nowrap;padding:4px 0;scrollbar-width:none}
+header nav>div:not([role])::-webkit-scrollbar{display:none}
+h1{font-size:32px!important;line-height:1.22!important}
+h1.hi{font-size:30px!important;line-height:1.4!important}
+h2[style*="font-size: 38px"],h2[style*="font-size: 32px"],h2[style*="font-size: 30px"]{font-size:26px!important;line-height:1.22!important}
+p[style*="font-size: 19px"],p[style*="font-size: 18px"],p[style*="font-size: 20px"]{font-size:16px!important}
+p.hi[style*="font-size: 17px"]{font-size:16px!important;line-height:1.75!important}
+main section,main>div>section{padding:44px 18px!important}
+footer>div{padding:24px 18px!important;gap:12px 20px!important}
+footer>div>span[style*="flex: 1 1 auto"]{flex-basis:100%!important;height:0}
+table{font-size:13px}
+h1{font-size:34px!important;line-height:1.15!important}
+h1.hi{font-size:32px!important;line-height:1.35!important}
+main .hero section{padding:40px 16px 0!important}
+.heroimg{margin-top:28px!important}
+}
+a.off{cursor:default}
+</style>
+
+<script>try{var s=localStorage.getItem('anylayers_lang');if(s==='hi')location.replace('hi.html');document.addEventListener('click',function(e){var a=e.target.closest('[data-lang]');if(a)localStorage.setItem('anylayers_lang',a.getAttribute('data-lang'));});}catch(e){}</script>
+</head>
+<body>
+
+<div style="background: #FFFFFF; color: #1A1A1A; font-family: Inter, system-ui, sans-serif; min-height: 100vh">
+
+<header style="background: #0D0D0D; border-bottom: 3px solid #E10600">
+<nav aria-label="Main" style="max-width: 1200px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a href="#top" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF">
+<img src="assets/anylayers-logo.png" alt="AnyLayers" style="height: 34px; width: auto; display: block">
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; flex: 1 1 auto; font-size: 15px">
+<a href="#features">Features</a><a href="#how">How it works</a><a class="off" aria-disabled="true" title="Coming soon">Store</a><a href="#pricing">Pricing</a><a class="off" aria-disabled="true" title="Coming soon">Affiliate</a><a href="#faq">FAQ</a>
+</div>
+<a href="hi.html" data-lang="hi" aria-label="साइट हिंदी में देखें" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 30px; padding: 0 12px; flex: 0 0 auto; white-space: nowrap; border-radius: 8px; border: 1px solid #3A3A3A; background: #1A1A1A; color: #E0E0E0; font: 600 13px/1 'Noto Sans Devanagari', Inter, sans-serif; cursor: pointer">हिंदी</a>
+<a class="off" aria-disabled="true" title="Coming soon" style="padding: 12px 16px; font-weight: 600">Sign in</a>
+<a href="https://t.me/+CuFdylW1DyZmOWFl" target="_blank" rel="noopener noreferrer" style="padding: 12px 20px; border-radius: 10px; background: #E10600; color: #FFFFFF; font-weight: 600">Start creating</a>
+</nav>
+</header>
+
+<main id="top">
+<div class="hero" style="background: radial-gradient(ellipse 70% 55% at 50% 78%, rgba(225,6,0,0.28), rgba(13,13,13,0) 70%), #0D0D0D; overflow: hidden">
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 24px 0; text-align: center">
+
+
+<h1 style="margin: 0 auto; max-width: 820px; font-family: 'Space Grotesk', sans-serif; font-size: 64px; line-height: 1.05; letter-spacing: -0.02em; color: #FFFFFF; font-weight: 700">Character animation, <span style="color: #FF3B30">right in your browser</span></h1>
+<p style="margin: 18px auto 0; max-width: 560px; font-size: 19px; line-height: 1.6; color: #BDBDBD">Draw, rig and animate — on your computer or phone.</p>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 30px">
+<a href="https://t.me/+CuFdylW1DyZmOWFl" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 12px; background: #E10600; color: #FFFFFF; font-weight: 700; font-size: 17px; box-shadow: 0 10px 30px rgba(225,6,0,0.35)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+Start creating animation</a>
+<a href="#how" style="padding: 16px 26px; border-radius: 12px; border: 1px solid #3A3A3A; color: #FFFFFF; font-weight: 600; font-size: 16px">How it works</a>
+</div>
+<img class="heroimg" src="assets/studio-devices.png" alt="AnyLayers Studio open on a phone and a laptop: two village characters on the stage, with tools, timeline and Properties around them" style="display: block; width: 100%; max-width: 1080px; height: auto; margin: 44px auto 0">
+</section>
+</div>
+
+<section id="features" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; color: #111111">A full animation studio, in one browser tab</h2>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+
+<div style="padding: 26px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #FDE8E7; display: flex; align-items: center; justify-content: center; color: #C40500; font: 700 18px 'Space Grotesk', sans-serif">1</div>
+<h3 style="margin: 18px 0 6px; font-size: 20px; color: #111111">Draw with familiar tools</h3>
+
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #555555">Pen, brush, shapes and a Subselection tool, layers and folders, keyframes, symbols with their own timelines, classic, motion and shape tweens.</p>
+</div>
+
+<div style="padding: 26px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #FDE8E7; display: flex; align-items: center; justify-content: center; color: #C40500; font: 700 18px 'Space Grotesk', sans-serif">2</div>
+<h3 style="margin: 18px 0 6px; font-size: 20px; color: #111111">Open and save FLA</h3>
+
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #555555">Open your Adobe Animate files layer by layer, with symbols, masks, colour effects and filters, and save back to FLA.</p>
+</div>
+
+<div style="padding: 26px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #FDE8E7; display: flex; align-items: center; justify-content: center; color: #C40500; font: 700 18px 'Space Grotesk', sans-serif">3</div>
+<h3 style="margin: 18px 0 6px; font-size: 20px; color: #111111">Auto Rig that checks itself</h3>
+
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #555555">Name your layers like R_HAND_U and press Auto Rig: pivots go on every joint, each joint is turned and tested, and loose pivots are moved for you.</p>
+</div>
+
+<div style="padding: 26px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #FDE8E7; display: flex; align-items: center; justify-content: center; color: #C40500; font: 700 18px 'Space Grotesk', sans-serif">4</div>
+<h3 style="margin: 18px 0 6px; font-size: 20px; color: #111111">Live preview while you fix</h3>
+
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #555555">A looping preview follows every change you make on the stage, zooms in on the part you edit and outlines it in blue.</p>
+</div>
+
+<div style="padding: 26px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #FDE8E7; display: flex; align-items: center; justify-content: center; color: #C40500; font: 700 18px 'Space Grotesk', sans-serif">5</div>
+<h3 style="margin: 18px 0 6px; font-size: 20px; color: #111111">Store and Assets</h3>
+
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #555555">Characters, backgrounds, BG music and sound effects. Everything you buy lands in Purchased; copy it into a folder per video.</p>
+</div>
+
+<div style="padding: 26px; border-radius: 16px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<div style="width: 44px; height: 44px; border-radius: 12px; background: #FDE8E7; display: flex; align-items: center; justify-content: center; color: #C40500; font: 700 18px 'Space Grotesk', sans-serif">6</div>
+<h3 style="margin: 18px 0 6px; font-size: 20px; color: #111111">Computer and phone</h3>
+
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #555555">The same studio on a phone, with touch controls. Work saves itself every minute; export MP4 video or PNG.</p>
+</div>
+
+</div>
+</section>
+
+<section id="partners" style="display: none; background: #FFFFFF; border-top: 1px solid #EDEDED; padding: 56px 0 60px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; color: #111111">Partner channels</h2><p style="margin: 10px 0 0; font-size: 17px; line-height: 1.6; color: #555555">Learn AnyLayers from creators who use it. Click a channel to open it on YouTube.</p>
+</div>
+<div id="ptChWrap" class="pwrap" style="display: none; margin-top: 26px">
+<div id="ptCh" class="ptrack" style="--dur: 0s; padding: 4px 0">
+
+</div>
+</div>
+<div id="ptVWrap" style="display: none">
+<div style="max-width: 1200px; margin: 40px auto 0; padding: 0 24px">
+
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; color: #111111">Tutorial videos from our partners</h3>
+</div>
+<div class="pwrap" style="margin-top: 20px">
+<div id="ptV" class="ptrack" style="--dur: 0s; padding: 4px 0">
+
+</div>
+</div>
+</div>
+</section>
+<section id="how" style="background: #F5F5F5; border-top: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 24px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; color: #111111">From a drawing to a video in four steps</h2>
+
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+
+<li style="padding: 24px; border-radius: 16px; border: 1px solid #E5E5E5; background: #FFFFFF">
+<p style="margin: 0; font: 700 34px 'Space Grotesk', sans-serif; color: #E10600">01</p>
+<h3 style="margin: 10px 0 6px; font-size: 19px; color: #111111">Start creating</h3>
+<p class="hi" style="margin: 0; font-size: 15px; line-height: 1.7; color: #555555">Press Start creating animation — the Studio opens in your browser with a new project and one layer.</p>
+</li>
+
+<li style="padding: 24px; border-radius: 16px; border: 1px solid #E5E5E5; background: #FFFFFF">
+<p style="margin: 0; font: 700 34px 'Space Grotesk', sans-serif; color: #E10600">02</p>
+<h3 style="margin: 10px 0 6px; font-size: 19px; color: #111111">Draw, open or pick a character</h3>
+<p class="hi" style="margin: 0; font-size: 15px; line-height: 1.7; color: #555555">Draw layer by layer, open your FLA, or take a ready character from the Store.</p>
+</li>
+
+<li style="padding: 24px; border-radius: 16px; border: 1px solid #E5E5E5; background: #FFFFFF">
+<p style="margin: 0; font: 700 34px 'Space Grotesk', sans-serif; color: #E10600">03</p>
+<h3 style="margin: 10px 0 6px; font-size: 19px; color: #111111">Auto Rig and check</h3>
+<p class="hi" style="margin: 0; font-size: 15px; line-height: 1.7; color: #555555">Press Auto Rig. Check it in the preview, and move points on the stage if needed.</p>
+</li>
+
+<li style="padding: 24px; border-radius: 16px; border: 1px solid #E5E5E5; background: #FFFFFF">
+<p style="margin: 0; font: 700 34px 'Space Grotesk', sans-serif; color: #E10600">04</p>
+<h3 style="margin: 10px 0 6px; font-size: 19px; color: #111111">Animate and export</h3>
+<p class="hi" style="margin: 0; font-size: 15px; line-height: 1.7; color: #555555">Put an animation like Walk on a frame range, add a background and sound, and export MP4.</p>
+</li>
+
+</ol>
+<div style="margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a href="https://t.me/+CuFdylW1DyZmOWFl" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 12px; background: #E10600; color: #FFFFFF; font-weight: 700; font-size: 16px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+Start creating animation</a>
+<span class="hi" style="font-size: 15px; color: #555555">Nothing to install — it opens right in your browser.</span>
+</div>
+</div>
+</section>
+
+<section id="library" style="max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 38px; color: #111111">Ready motions, and your own motion capture</h2>
+<p class="hi" style="margin: 14px 0 0; font-size: 17px; line-height: 1.8; color: #4A4A4A">Idle, Idle 2, Talking, Lip-sync and Walking go on a rigged character in one click, and you can save your own animation under Custom — a looping preview shows it before you apply it. You can also add any .bvh motion capture file, or put a video behind the stage and pose over it.</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+
+<div style="padding: 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<p style="margin: 0; font-weight: 700; color: #111111">Idle</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #0E7A4C">Ready now</p>
+</div>
+
+<div style="padding: 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<p style="margin: 0; font-weight: 700; color: #111111">Idle 2 (looks aside)</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #0E7A4C">Ready now</p>
+</div>
+
+<div style="padding: 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<p style="margin: 0; font-weight: 700; color: #111111">Talking</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #0E7A4C">Ready now</p>
+</div>
+
+<div style="padding: 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<p style="margin: 0; font-weight: 700; color: #111111">Lip-sync</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #0E7A4C">Ready now</p>
+</div>
+
+<div style="padding: 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<p style="margin: 0; font-weight: 700; color: #111111">Walking</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #0E7A4C">Ready now</p>
+</div>
+
+<div style="padding: 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<p style="margin: 0; font-weight: 700; color: #111111">Custom animation</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #1A5FA8">Make and save your own</p>
+</div>
+
+</div>
+</section>
+
+<section style="background: #0D0D0D">
+<div style="max-width: 1200px; margin: 0 auto; padding: 48px 24px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center">
+<div style="flex: 1 1 480px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; color: #FFFFFF">Store and Assets: everything for your next video</h2>
+<p class="hi" style="margin: 12px 0 0; font-size: 16px; line-height: 1.8; color: #C9C9C9">Buy characters, backgrounds, BG music and sound effects — everything lands in Assets › Purchased. Make a folder for each video and copy what you need into it.</p>
+</div>
+<a class="off" aria-disabled="true" title="Coming soon" style="padding: 15px 24px; border-radius: 12px; border: 1px solid #E10600; color: #FFFFFF; font-weight: 700">Open the Store</a>
+</div>
+</section>
+
+<section id="pricing" style="background: #F5F5F5; border-top: 1px solid #E5E5E5">
+<div style="max-width: 1000px; margin: 0 auto; padding: 64px 24px">
+<h2 style="margin: 0; text-align: center; font-family: 'Space Grotesk', sans-serif; font-size: 38px; color: #111111">Simple pricing</h2>
+<p class="hi" style="margin: 10px 0 36px; text-align: center; font-size: 18px; color: #4A4A4A">AnyLayers Studio and the Adobe Animate extension, both in one subscription</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px">
+<div style="padding: 32px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E5E5E5">
+<h3 style="margin: 0; font-size: 20px; color: #111111">Monthly</h3>
+<p style="margin: 14px 0 0"><span style="font: 700 44px 'Space Grotesk', sans-serif; color: #111111">₹299</span><span style="color: #666666"> / month</span></p>
+<ul style="margin: 22px 0 28px; padding-left: 20px; line-height: 2; color: #444444"><li>AnyLayers Studio in the browser</li><li>Auto Rig and every ready motion</li><li>Adobe Animate extension (1 computer)</li><li>Cancel any time</li></ul>
+<a class="off" aria-disabled="true" title="Coming soon" style="display: block; text-align: center; padding: 15px; border-radius: 12px; border: 1px solid #E10600; color: #111111; font-weight: 700">Choose monthly</a>
+</div>
+<div style="padding: 32px; border-radius: 20px; background: #FFF4F3; border: 2px solid #E10600">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h3 style="margin: 0; font-size: 20px; color: #111111">Yearly</h3><span style="padding: 5px 10px; border-radius: 999px; background: #E10600; color: #FFFFFF; font-size: 12px; font-weight: 700">Best value</span></div>
+<p style="margin: 14px 0 0"><span style="font: 700 44px 'Space Grotesk', sans-serif; color: #111111">₹2,999</span><span style="color: #666666"> / year</span></p>
+<ul style="margin: 22px 0 28px; padding-left: 20px; line-height: 2; color: #444444"><li>Everything in Monthly</li><li>Save ₹589 compared with 12 months of Monthly</li><li>New motions as they come out</li><li>Priority support</li></ul>
+<a class="off" aria-disabled="true" title="Coming soon" style="display: block; text-align: center; padding: 15px; border-radius: 12px; background: #E10600; color: #FFFFFF; font-weight: 700">Choose yearly</a>
+</div>
+</div>
+<p style="margin: 22px 0 0; text-align: center; font: 400 15px 'Noto Sans Devanagari', Inter, sans-serif; color: #444444">Become an affiliate — ₹49 or ₹499 on each member's first purchase, then ₹29 every month while they stay. <a class="off" aria-disabled="true" title="Coming soon">Affiliate</a></p>
+<p style="margin: 10px 0 0; text-align: center; font-size: 14px; color: #666666">Wallet balance can be used too. Payments by Razorpay: UPI, debit and credit cards, net-banking. Prices include GST [if applicable].</p>
+</div>
+</section>
+
+<section id="faq" style="max-width: 860px; margin: 0 auto; padding: 64px 24px">
+<h2 style="margin: 0 0 28px; font-family: 'Space Grotesk', sans-serif; font-size: 38px; color: #111111">FAQ</h2>
+
+<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0">
+<summary style="cursor: pointer; font-size: 17px; font-weight: 600; color: #111111">Do I need Adobe Animate?</summary>
+<p class="hi" style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #555555">No. AnyLayers Studio runs right in your browser. If you have Adobe Animate, you can open your FLA files in it too.</p>
+</details>
+
+<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0">
+<summary style="cursor: pointer; font-size: 17px; font-weight: 600; color: #111111">Does it work on a phone?</summary>
+<p class="hi" style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #555555">Yes. On a phone, Timeline, Properties, Animation and Assets sit in tabs at the bottom, and you draw and zoom on the stage with your finger.</p>
+</details>
+
+<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0">
+<summary style="cursor: pointer; font-size: 17px; font-weight: 600; color: #111111">Can I open and save FLA files?</summary>
+<p class="hi" style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #555555">Yes, layer by layer. Only characters rigged in AnyLayers and characters from the Store don't export to FLA — they save in the AnyLayers project.</p>
+</details>
+
+<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0">
+<summary style="cursor: pointer; font-size: 17px; font-weight: 600; color: #111111">Is my work saved?</summary>
+<p class="hi" style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #555555">It saves itself every minute, and any time with Ctrl+S. You can also download the project file.</p>
+</details>
+
+<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0">
+<summary style="cursor: pointer; font-size: 17px; font-weight: 600; color: #111111">What can I export?</summary>
+<p class="hi" style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #555555">MP4 video with sound, PNG images, and FLA (except rigged characters).</p>
+</details>
+
+<details style="border-bottom: 1px solid #E5E5E5; padding: 18px 0">
+<summary style="cursor: pointer; font-size: 17px; font-weight: 600; color: #111111">How do I pay?</summary>
+<p class="hi" style="margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: #555555">With Razorpay: UPI, debit/credit card or net banking. Cancel any time from the Account page.</p>
+</details>
+
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 24px 64px">
+<div style="border-radius: 20px; background: #0D0D0D; padding: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 32px; color: #FFFFFF">Your first animation is a few clicks away</h2>
+<p class="hi" style="margin: 10px 0 0; font-size: 16px; color: #C9C9C9">Make a character or open an FLA, press Auto Rig and add a walk.</p>
+</div>
+<a href="https://t.me/+CuFdylW1DyZmOWFl" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 10px; padding: 17px 28px; border-radius: 12px; background: #E10600; color: #FFFFFF; font-weight: 700; font-size: 17px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>
+Start creating animation</a>
+</div>
+</section>
+</main>
+
+<footer style="background: #0D0D0D; border-top: 3px solid #E10600">
+<div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: center; font-size: 14px; color: #A0A0A0">
+<img src="assets/anylayers-logo.png" alt="AnyLayers" style="height: 26px; width: auto; display: block">
+<span>© 2026 AnyLayers · anylayers.in</span>
+<span style="flex: 1 1 auto"></span>
+<a href="https://t.me/+CuFdylW1DyZmOWFl" target="_blank" rel="noopener noreferrer">AnyLayers Studio</a><a class="off" aria-disabled="true" title="Coming soon">Store</a><a class="off" aria-disabled="true" title="Coming soon">Sell a character</a><a href="#top">Terms</a><a href="#top">Privacy</a><a href="#top">Refund policy</a><a href="mailto:support@anylayers.in">Contact: support@anylayers.in</a>
+<a href="https://t.me/+CuFdylW1DyZmOWFl" target="_blank" rel="noopener noreferrer" aria-label="Join the AnyLayers Telegram group (opens in Telegram)" style="display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #1A75A8; color: #FFFFFF; font-weight: 600">
+<span style="width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1A75A8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M21 3L3 10.5l6.5 2.5L21 3z"></path><path d="M21 3l-8 18-3.5-8"></path></svg>
+</span>
+Join us on Telegram</a>
+</div>
+<p style="max-width: 1200px; margin: 0 auto; padding: 18px 24px 28px; font-size: 12px; line-height: 1.6; color: #8A8A8A">Adobe and Adobe Animate are either registered trademarks or trademarks of Adobe Inc. in the United States and/or other countries. AnyLayers is an independent product and is not affiliated with, sponsored or endorsed by Adobe.</p>
+</footer>
+</div>
+
+<script>
+/* partner channels and tutorial videos: read from assets/partners.json, so a new list only needs that one file on GitHub */
+(function () {
+  var T = {"ch": "<a href=\"{{c.url}}\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"{{c.name}} on YouTube\" style=\"display: flex; align-items: center; gap: 12px; width: 250px; padding: 14px 16px; border-radius: 16px; background: #F6F6F6; border: 1px solid #E8E8E8; color: #141414; box-sizing: border-box\">\n<span style=\"width: 56px; height: 56px; border-radius: 50%; flex: none; overflow: hidden; background: {{c.bg}}; color: #FFFFFF; display: grid; place-items: center; font: 700 22px 'Space Grotesk', sans-serif\"><sc-if value=\"{{c.hasLogo}}\" hint-placeholder-val=\"{{false}}\"><img src=\"{{c.logo}}\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover; display: block\"><\/sc-if><sc-if value=\"{{c.noLogo}}\" hint-placeholder-val=\"{{true}}\">{{c.ini}}<\/sc-if><\/span>\n<span style=\"min-width: 0\"><span style=\"display: block; font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis\">{{c.name}}<\/span><span style=\"display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 13px; color: #C40500; font-weight: 600\"><svg width=\"16\" height=\"12\" viewBox=\"0 0 16 12\" aria-hidden=\"true\"><rect width=\"16\" height=\"12\" rx=\"3\" fill=\"#FF0000\"><\/rect><path d=\"M6.5 3.5v5l4-2.5z\" fill=\"#FFFFFF\"><\/path><\/svg>YouTube \u2197<\/span><\/span>\n<\/a>", "v": "<a href=\"{{v.url}}\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"display: block; width: 300px; color: #141414\">\n<span style=\"position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #1C1C1C\">\n<sc-if value=\"{{v.hasThumb}}\" hint-placeholder-val=\"{{false}}\"><img src=\"{{v.thumb}}\" alt=\"\" loading=\"lazy\" style=\"width: 100%; height: 100%; object-fit: cover; display: block\"><\/sc-if>\n<span style=\"position: absolute; inset: 0; display: grid; place-items: center\"><svg width=\"62\" height=\"44\" viewBox=\"0 0 62 44\" aria-hidden=\"true\"><rect width=\"62\" height=\"44\" rx=\"12\" fill=\"#FF0000\" fill-opacity=\"0.92\"><\/rect><path d=\"M25 13v18l15-9z\" fill=\"#FFFFFF\"><\/path><\/svg><\/span>\n<\/span>\n<span style=\"display: flex; gap: 10px; margin-top: 10px; align-items: flex-start\">\n<span style=\"width: 32px; height: 32px; border-radius: 50%; flex: none; overflow: hidden; background: {{v.bg}}; color: #FFFFFF; display: grid; place-items: center; font: 700 14px 'Space Grotesk', sans-serif\"><sc-if value=\"{{v.hasLogo}}\" hint-placeholder-val=\"{{false}}\"><img src=\"{{v.logo}}\" alt=\"\" style=\"width: 100%; height: 100%; object-fit: cover; display: block\"><\/sc-if><sc-if value=\"{{v.noLogo}}\" hint-placeholder-val=\"{{true}}\">{{v.ini}}<\/sc-if><\/span>\n<span style=\"min-width: 0\"><span class=\"pvt\" style=\"font-weight: 700; font-size: 15px; line-height: 1.35\">{{v.title}}<\/span><span style=\"display: block; margin-top: 3px; font-size: 13px; color: #666666\">{{v.chName}}<\/span><\/span>\n<\/span>\n<\/a>"};
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fillT(t, name, o) {
+    t = t.replace(/<sc-if value="\{\{(.*?)\}\}"[^>]*>([\s\S]*?)<\/sc-if>/g, function (m, k, inner) { return o[k.split(".").pop()] ? inner : ""; });
+    return t.replace(/\{\{(.*?)\}\}/g, function (m, k) { var p = k.trim().split("."); return p[0] === name ? esc(o[p[1]]) : ""; });
+  }
+  function ytId(u) { var m = String(u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(u || "") ? u : ""); }
+  var COLS = ["#E10600", "#1A5FA8", "#0E7A4C", "#7A3FB0", "#B8620B", "#0B7A86"];
+  function face(c, i) { var n = (c && c.name) || "?"; return { hasLogo: !!(c && c.logo), noLogo: !(c && c.logo), logo: (c && c.logo) || "", ini: n.replace(/[^A-Za-z0-9\u0900-\u097F]/g, "").charAt(0).toUpperCase() || "?", bg: COLS[i % COLS.length] }; }
+  function ext(a, b) { for (var k in b) a[k] = b[k]; return a; }
+  function dbl(a, w) { if (!a.length) return a; var one = a; while (one.length * w < 1600) one = one.concat(a); return one.concat(one); }
+  function show(id, on) { var el = document.getElementById(id); if (el) el.style.display = on ? "block" : "none"; }
+  fetch("assets/partners.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (P) {
+    if (!P || !P.channels) return;
+    var chs = P.channels.map(function (c, i) { return ext({ name: c.name, url: c.url || "https://www.youtube.com/" }, face(c, i)); });
+    var vs = (P.videos || []).map(function (v) { var ci = -1; P.channels.forEach(function (c, i) { if (c.id === v.ch) ci = i; }); var c = P.channels[ci], id = ytId(v.yt);
+      return ext({ title: v.title || "Tutorial", chName: c ? c.name : "", url: id ? "https://www.youtube.com/watch?v=" + id : (v.yt || (c && c.url) || "https://www.youtube.com/"), hasThumb: !!id, thumb: id ? "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg" : "" }, face(c, Math.max(0, ci))); });
+    var c2 = dbl(chs, 266), v2 = dbl(vs, 316), a = document.getElementById("ptCh"), b = document.getElementById("ptV");
+    if (a) { a.innerHTML = c2.map(function (o) { return fillT(T.ch, "c", o); }).join(""); a.style.setProperty("--dur", Math.round(c2.length * 266 / 2 / 45) + "s"); }
+    if (b) { b.innerHTML = v2.map(function (o) { return fillT(T.v, "v", o); }).join(""); b.style.setProperty("--dur", Math.round(v2.length * 316 / 2 / 40) + "s"); }
+    show("partners", chs.length || vs.length); show("ptChWrap", chs.length); show("ptVWrap", vs.length);
+  }).catch(function () { });
+})();
+</script>
+
+</body>
+</html>
