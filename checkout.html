@@ -1,0 +1,84 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout – AnyLayers</title><meta name="description" content="Checkout of AnyLayers (anylayers.in).">
+<link rel="icon" type="image/png" href="assets/favicon.png"><style>*{box-sizing:border-box}body{margin:0;background:#0B0B0F;color:#E6E6EC;font:16px/1.75 Inter,system-ui,'Noto Sans Devanagari',sans-serif}
+a{color:#FF5A52;text-decoration:none}a:hover{color:#FF8A84}
+.top{border-bottom:1px solid #17171E}.top div{max-width:900px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top img{height:30px;display:block}.top nav{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:14px}.top nav a{color:#B9B9C4}.top nav a:hover{color:#fff}
+main{max-width:900px;margin:0 auto;padding:44px 24px 60px}
+h1{font-size:40px;line-height:1.15;margin:0 0 6px;color:#fff;letter-spacing:-.02em}.date{color:#8A8A96;font-size:14px;margin:0 0 30px}
+h2{font-size:21px;color:#fff;margin:34px 0 8px}p,li{color:#C4C4CC}ul{padding-left:22px}
+.box{background:#121218;border:1px solid #25252F;border-radius:16px;padding:20px 22px;margin:20px 0}
+.box b{color:#fff}.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif}
+table{border-collapse:collapse;width:100%;margin:10px 0}td,th{border:1px solid #25252F;padding:10px 12px;text-align:left;vertical-align:top}th{color:#fff;background:#15151C}
+footer{border-top:1px solid #1F1F28;color:#8A8A96;font-size:13px}footer div{max-width:900px;margin:0 auto;padding:24px;display:flex;flex-wrap:wrap;gap:10px 20px}
+footer a{color:#B9B9C4}
+@media(max-width:640px){h1{font-size:30px}main{padding:30px 18px 44px}.top nav{margin-left:0;gap:14px}}.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 6px}
+.plan{position:relative;display:block;background:#121218;border:1.5px solid #25252F;border-radius:16px;padding:18px 18px 16px;cursor:pointer}
+.plan input{position:absolute;opacity:0}.plan b{color:#fff;font-size:17px}.plan .amt{font-size:30px;font-weight:800;color:#fff;margin:6px 0 2px}.plan .amt small{font-size:14px;color:#8A8A96;font-weight:500}
+.plan span{display:block;color:#9A9AA6;font-size:14px}.plan .tag{position:absolute;top:14px;right:14px;font-size:12px;color:#FF8A8A;background:#2A1215;padding:4px 9px;border-radius:99px}
+.plan:has(input:checked){border-color:#FF3B3B;background:#1A0F12}.plan:has(input:focus-visible){outline:2px solid #FF5A52;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.25fr .9fr;gap:22px;align-items:start}
+label.f{display:block;margin:0 0 14px}label.f span{display:block;font-size:14px;color:#B9B9C4;margin-bottom:6px}
+label.f input{width:100%;height:46px;border-radius:12px;border:1px solid #2E2E3A;background:#0F0F14;color:#fff;font:inherit;padding:0 14px}
+label.f input:focus{outline:none;border-color:#FF5A52}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#B9B9C4;margin:6px 0 16px}.agree input{margin-top:5px;accent-color:#FF3B3B;width:16px;height:16px}
+.pay{width:100%;height:52px;border:0;border-radius:12px;background:#E8242B;color:#fff;font:700 17px Inter,system-ui,sans-serif;cursor:pointer}.pay:hover{background:#FF3B3B}
+.sum td{border:0;border-bottom:1px solid #22222C;padding:10px 0}.sum tr:last-child td{border:0;font-weight:800;color:#fff;font-size:18px}.sum td:last-child{text-align:right;white-space:nowrap;padding-left:12px}
+.secure{display:flex;align-items:center;gap:8px;color:#9A9AA6;font-size:13px;margin-top:12px}
+.methods{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.methods span{font-size:12px;color:#C4C4CC;border:1px solid #2E2E3A;border-radius:8px;padding:4px 8px}
+.err{color:#FF8A84;font-size:13px;margin:-8px 0 12px;display:none}
+#done{display:none}
+.steps2 li{margin:4px 0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.plans{grid-template-columns:1fr}}</style></head><body>
+<header class="top"><div><a href="index.html"><img src="assets/anylayers-logo.png" alt="AnyLayers"></a><nav><a href="index.html">Home</a><a href="checkout.html">Buy</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund & Cancellation</a><a href="delivery.html">Delivery</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav></div></header>
+<main><h1>Checkout</h1>
+<p>Choose your plan, enter your details and pay securely. Your AnyLayers Studio access is sent to your email and mobile within 24 hours of a successful payment.</p>
+<form id="co" novalidate>
+<div class="plans" role="radiogroup" aria-label="Plan">
+<label class="plan"><input type="radio" name="plan" value="monthly" data-amt="299" data-name="AnyLayers Studio – Monthly Plan" data-period="1 month"><b>Monthly</b><div class="amt">₹299 <small>/ month</small></div><span>Full access to AnyLayers Studio for 1 month</span><span>Does not renew by itself</span></label>
+<label class="plan"><input type="radio" name="plan" value="yearly" data-amt="2999" data-name="AnyLayers Studio – Yearly Plan" data-period="12 months" checked><b>Yearly</b><i class="tag">Save ₹589</i><div class="amt">₹2,999 <small>/ year</small></div><span>Full access to AnyLayers Studio for 12 months</span><span>Refundable within 10 days</span></label>
+</div>
+<div class="grid" style="margin-top:22px">
+<div>
+<h2 style="margin-top:0">Your details</h2>
+<label class="f"><span>Full name</span><input id="nm" name="name" autocomplete="name" required></label>
+<label class="f"><span>Email (your access is sent here)</span><input id="em" name="email" type="email" autocomplete="email" required></label>
+<label class="f"><span>Mobile number</span><input id="ph" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required></label>
+<p class="err" id="err" role="alert"></p>
+<label class="agree"><input type="checkbox" id="ag" required><span>I agree to the <a href="terms.html">Terms & Conditions</a>, <a href="privacy.html">Privacy Policy</a> and <a href="refund.html">Refund & Cancellation Policy</a>.</span></label>
+</div>
+<div class="box" style="margin:0">
+<h2 style="margin-top:0">Order summary</h2>
+<table class="sum"><tr><td id="sName">AnyLayers Studio – Yearly Plan</td><td id="sAmt">₹2,999</td></tr><tr><td>Validity</td><td id="sPer">12 months</td></tr><tr><td>Total payable</td><td id="sTot">₹2,999</td></tr></table>
+<button class="pay" type="submit" id="pay">Pay ₹2,999</button>
+<div class="secure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9AA6" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Secure payment by Paytm Payment Gateway</div>
+<div class="methods"><span>UPI</span><span>Debit card</span><span>Credit card</span><span>Net banking</span><span>Wallets</span></div>
+</div>
+</div>
+</form>
+<div id="done" class="box" role="status" aria-live="polite">
+<b style="font-size:18px">Online payment is being activated</b>
+<p>Thank you, <span id="dName"></span>. Our Paytm Payment Gateway is being set up, so <b>no money has been taken</b> for this order.</p>
+<p>To buy now, write to us with the plan you chose and we will send you a payment link:</p>
+<p>Email: <a href="mailto:support@anylayers.in">support@anylayers.in</a> · Phone / WhatsApp: <a href="tel:+917070474780">+91 70704 74780</a></p>
+<p><a href="checkout.html">← Back to checkout</a></p>
+</div>
+<h2>What happens after you pay</h2>
+<ol class="steps2"><li>You pay on the secure Paytm Payment Gateway page (UPI, cards, net banking or wallets).</li><li>You come back here and see your payment confirmation; a receipt is sent to your email.</li><li>Within 24 hours your AnyLayers Studio access details reach your email and mobile.</li></ol>
+<p>Questions before you buy? support@anylayers.in · +91 70704 74780. See the <a href="delivery.html">Delivery Policy</a> and <a href="refund.html">Refund Policy</a>.</p>
+<script>
+(() => {
+  const f = document.getElementById("co"), radios = [...f.querySelectorAll('input[name=plan]')], q = new URLSearchParams(location.search).get("plan");
+  if (q) radios.forEach(r => r.checked = r.value === q);
+  const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+  const upd = () => { const r = radios.find(x => x.checked); document.getElementById("sName").textContent = r.dataset.name; document.getElementById("sAmt").textContent = inr(r.dataset.amt); document.getElementById("sTot").textContent = inr(r.dataset.amt); document.getElementById("sPer").textContent = r.dataset.period; document.getElementById("pay").textContent = "Pay " + inr(r.dataset.amt); };
+  radios.forEach(r => r.addEventListener("change", upd)); upd();
+  f.addEventListener("submit", e => { e.preventDefault(); const err = document.getElementById("err");
+    const nm = document.getElementById("nm").value.trim(), em = document.getElementById("em").value.trim(), ph = document.getElementById("ph").value.replace(/\D/g, "");
+    let m = ""; if (nm.length < 2) m = "Please enter your full name."; else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) m = "Please enter a valid email address."; else if (!/^[6-9]\d{9}$/.test(ph)) m = "Please enter a valid 10-digit mobile number."; else if (!document.getElementById("ag").checked) m = "Please accept the Terms, Privacy and Refund policies.";
+    if (m) { err.textContent = m; err.style.display = "block"; return; } err.style.display = "none";
+    // Paytm Payment Gateway is plugged in here once the merchant account is live: create the order on the server, then open Paytm's checkout.
+    document.getElementById("dName").textContent = nm; f.style.display = "none"; document.getElementById("done").style.display = "block"; document.getElementById("done").scrollIntoView({ behavior: "smooth" }); });
+})();
+</script></main>
+<footer><div><span>© 2026 AnyLayers · anylayers.in</span><span>Purnea, Bihar, India</span><a href="mailto:support@anylayers.in">support@anylayers.in</a><a href="tel:+917070474780">+91 70704 74780</a><a href="checkout.html">Buy</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund & Cancellation</a><a href="delivery.html">Delivery</a><a href="about.html">About</a><a href="contact.html">Contact</a></div></footer></body></html>
