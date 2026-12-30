@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://anylayers.in/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anylayers.in/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://anylayers.in/hi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anylayers.in/"/>
+  </url>
+  <url>
+    <loc>https://anylayers.in/hi.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anylayers.in/"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://anylayers.in/hi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anylayers.in/"/>
+  </url>
+  <url>
+    <loc>https://anylayers.in/affiliate.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anylayers.in/affiliate.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://anylayers.in/affiliate-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anylayers.in/affiliate.html"/>
+  </url>
+  <url>
+    <loc>https://anylayers.in/affiliate-hi.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anylayers.in/affiliate.html"/>
+    <xhtml:link rel="alternate" hreflang="hi" href="https://anylayers.in/affiliate-hi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anylayers.in/affiliate.html"/>
+  </url>
+  <url>
+    <loc>https://anylayers.in/about.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://anylayers.in/contact.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://anylayers.in/terms.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://anylayers.in/privacy.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://anylayers.in/refund.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://anylayers.in/delivery.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+</urlset>
